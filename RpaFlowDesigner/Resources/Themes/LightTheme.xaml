@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PanelHeaderBackgroundBrush" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="CanvasBackgroundBrush" Color="#F9F9F9" />
+    <SolidColorBrush x:Key="GridLineBrush" Color="#E8E8E8" />
+    <SolidColorBrush x:Key="NodeBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="NodeBorderBrush" Color="#0078D4" />
+    <SolidColorBrush x:Key="NodeHeaderBrush" Color="#0078D4" />
+    <SolidColorBrush x:Key="PortBackgroundBrush" Color="#0078D4" />
+    <SolidColorBrush x:Key="ConnectionBrush" Color="#666666" />
+    <SolidColorBrush x:Key="SelectionBrush" Color="#0078D4" />
+    <SolidColorBrush x:Key="SelectionOpacityBrush" Color="#200078D4" />
+    <SolidColorBrush x:Key="ToolbarBackgroundBrush" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="#0078D4" />
+</ResourceDictionary>

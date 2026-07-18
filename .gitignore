@@ -1,0 +1,68 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+*.nuget.props
+*.nuget.targets
+.nuget/
+packages/
+
+# Visual Studio
+.vs/
+*.csproj.user
+*.dbmdl
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+build_check.log
+build*.txt
+build_err.txt
+build_a.txt
+build_b.txt
+build_c.txt
+build_d.txt
+build_latest.txt
+b3.txt
+b7.txt
+b8.txt
+b9.txt
+build3.txt
+build4.txt
+build5.txt
+build6.txt
+stdout.log
+stderr.log
+rpa_crash.log.err
+rpa_crash.log.out
+
+# command reference
+command_reference.json
+
+# WebExtension
+web-capture-extension/**/.vs/

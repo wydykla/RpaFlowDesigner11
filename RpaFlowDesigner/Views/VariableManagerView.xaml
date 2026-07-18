@@ -1,0 +1,261 @@
+<UserControl x:Class="RpaFlowDesigner.Views.VariableManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:models="clr-namespace:RpaFlowDesigner.Models"
+             xmlns:col="clr-namespace:System.Collections;assembly=mscorlib"
+             mc:Ignorable="d"
+             d:DesignHeight="160">
+
+    <UserControl.Resources>
+        <!-- ComboBox 一律复用全局深色主题（CommonStyles 中已含完整 ControlTemplate，下拉深底）。
+             只需为 TextBlock / TextBox 提供局部深色样式（TextBox 默认模板尊重 Background）。 -->
+        <Style x:Key="DarkTextBoxElement" TargetType="TextBox">
+            <Setter Property="Background" Value="#1F1F23" />
+            <Setter Property="Foreground" Value="#DDD" />
+            <Setter Property="BorderBrush" Value="#3F3F46" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="#DDD" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="MinHeight" Value="22" />
+        </Style>
+        <Style x:Key="DarkTextBlockElement" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#DDD" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <!-- 变量表格深色样式 -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#18181B" />
+            <Setter Property="Foreground" Value="#DDD" />
+            <Setter Property="BorderBrush" Value="#27272A" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="RowBackground" Value="#18181B" />
+            <Setter Property="AlternatingRowBackground" Value="#1F1F23" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#27272A" />
+            <Setter Property="VerticalGridLinesBrush" Value="#27272A" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="CellStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="BorderBrush" Value="#27272A" />
+                        <Setter Property="Foreground" Value="#DDD" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Padding" Value="4,0" />
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#2D2D33" />
+                                <Setter Property="Foreground" Value="#FFF" />
+                                <Setter Property="BorderBrush" Value="#3F3F46" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ColumnHeaderStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#232328" />
+                        <Setter Property="Foreground" Value="#BBB" />
+                        <Setter Property="BorderBrush" Value="#27272A" />
+                        <Setter Property="BorderThickness" Value="0,0,1,1" />
+                        <Setter Property="Padding" Value="6,4" />
+                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 表格内 TextBox 局部深色（ComboBox 复用全局主题） -->
+        <Style TargetType="TextBox" BasedOn="{StaticResource DarkTextBoxElement}" />
+
+        <!-- 表格内 ComboBox：基于全局深色主题（含深底下拉模板），仅微调行高/下拉高度，绝不覆盖模板 -->
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Height" Value="22" />
+            <Setter Property="MaxDropDownHeight" Value="280" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <!-- DataGrid 行样式：清空默认 Validation.ErrorTemplate（不再整行红框） -->
+        <Style x:Key="DarkDataGridRowStyle" TargetType="DataGridRow">
+            <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+        </Style>
+
+        <!-- 下拉项列表（类型 / 作用域），供模板列里的 ComboBox 使用 -->
+        <col:ArrayList x:Key="DataTypeList">
+            <models:VariableDataType>String</models:VariableDataType>
+            <models:VariableDataType>Number</models:VariableDataType>
+            <models:VariableDataType>Boolean</models:VariableDataType>
+            <models:VariableDataType>List</models:VariableDataType>
+            <models:VariableDataType>Dictionary</models:VariableDataType>
+            <models:VariableDataType>DataTable</models:VariableDataType>
+            <models:VariableDataType>Object</models:VariableDataType>
+        </col:ArrayList>
+        <col:ArrayList x:Key="ScopeList">
+            <models:VariableScope>Global</models:VariableScope>
+            <models:VariableScope>Local</models:VariableScope>
+            <models:VariableScope>Loop</models:VariableScope>
+        </col:ArrayList>
+    </UserControl.Resources>
+
+    <Border Background="#18181B"
+            TextElement.Foreground="{DynamicResource TextPrimaryBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- 标题栏 -->
+            <Grid Grid.Row="0" Background="{DynamicResource SurfaceBrush}" Height="28">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="变量管理器"
+                           Style="{StaticResource PanelHeaderStyle}"
+                           Margin="8,0" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding StatusMessage}"
+                           Foreground="#FF6B6B" FontSize="11" FontWeight="Bold"
+                           VerticalAlignment="Center" HorizontalAlignment="Right"
+                           Margin="0,0,8,0" />
+                <TextBox Grid.Column="2" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Width="120" Height="22" FontSize="11"
+                         Margin="0,0,4,0" Padding="4,0" />
+                <Button Grid.Column="3" Content="+ 添加" Style="{StaticResource FlatButtonStyle}"
+                        FontSize="11" Command="{Binding AddVariableCommand}" />
+                <Button Grid.Column="4" Content="导入" Style="{StaticResource FlatButtonStyle}"
+                        FontSize="11" Command="{Binding ImportCsvCommand}" />
+                <Button Grid.Column="5" Content="导出" Style="{StaticResource FlatButtonStyle}"
+                        FontSize="11" Command="{Binding ExportCsvCommand}" />
+                <Button Grid.Column="6" Content="✕" Style="{StaticResource FlatButtonStyle}"
+                        FontSize="12" Width="24" Command="{Binding ClosePanelCommand}" />
+            </Grid>
+
+            <!-- 筛选栏 -->
+            <Border Grid.Row="1" Height="24" Background="{DynamicResource SurfaceBrush}">
+                <StackPanel Orientation="Horizontal" Margin="8,0">
+                    <ComboBox Width="80" Height="20" FontSize="11"
+                              SelectedValue="{Binding ScopeFilter}">
+                        <ComboBoxItem>全部作用域</ComboBoxItem>
+                        <ComboBoxItem>全局</ComboBoxItem>
+                        <ComboBoxItem>局部</ComboBoxItem>
+                        <ComboBoxItem>循环</ComboBoxItem>
+                    </ComboBox>
+                    <ComboBox Width="80" Height="20" FontSize="11" Margin="8,0,0,0"
+                              SelectedValue="{Binding TypeFilter}">
+                        <ComboBoxItem>全部类型</ComboBoxItem>
+                        <ComboBoxItem>字符串</ComboBoxItem>
+                        <ComboBoxItem>数字</ComboBoxItem>
+                        <ComboBoxItem>布尔</ComboBoxItem>
+                        <ComboBoxItem>列表</ComboBoxItem>
+                        <ComboBoxItem>字典</ComboBoxItem>
+                        <ComboBoxItem>数据表</ComboBoxItem>
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <!-- 变量表格 -->
+            <DataGrid Grid.Row="2"
+                      ItemsSource="{Binding FilteredVariables}"
+                      SelectedItem="{Binding SelectedVariable}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="False"
+                      HeadersVisibility="Column"
+                      RowHeight="24"
+                      FontSize="11"
+                      BorderThickness="0"
+                      GridLinesVisibility="Horizontal"
+                      AddingNewItem="DataGrid_AddingNewItem"
+                      InitializingNewItem="DataGrid_InitializingNewItem"
+                      CellEditEnding="DataGrid_CellEditEnding"
+                      RowStyle="{StaticResource DarkDataGridRowStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="120">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource DarkTextBlockElement}" />
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.EditingElementStyle>
+                            <Style TargetType="TextBox" BasedOn="{StaticResource DarkTextBoxElement}" />
+                        </DataGridTextColumn.EditingElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTemplateColumn Header="类型" Width="90">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{StaticResource DataTypeList}"
+                                          SelectedItem="{Binding DataType, UpdateSourceTrigger=PropertyChanged}"
+ />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{StaticResource DataTypeList}"
+                                          SelectedItem="{Binding DataType, UpdateSourceTrigger=PropertyChanged}"
+ />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="作用域" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{StaticResource ScopeList}"
+                                          SelectedItem="{Binding Scope, UpdateSourceTrigger=PropertyChanged}"
+ />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{StaticResource ScopeList}"
+                                          SelectedItem="{Binding Scope, UpdateSourceTrigger=PropertyChanged}"
+ />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="当前值" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource DarkTextBlockElement}" />
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.EditingElementStyle>
+                            <Style TargetType="TextBox" BasedOn="{StaticResource DarkTextBoxElement}" />
+                        </DataGridTextColumn.EditingElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="描述" Binding="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Width="150">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource DarkTextBlockElement}" />
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.EditingElementStyle>
+                            <Style TargetType="TextBox" BasedOn="{StaticResource DarkTextBoxElement}" />
+                        </DataGridTextColumn.EditingElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridCheckBoxColumn Header="使用中" Binding="{Binding IsUsedInWorkflow}" Width="50" IsReadOnly="True">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}" />
+                        </DataGridCheckBoxColumn.ElementStyle>
+                        <DataGridCheckBoxColumn.EditingElementStyle>
+                            <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}" />
+                        </DataGridCheckBoxColumn.EditingElementStyle>
+                    </DataGridCheckBoxColumn>
+                    <DataGridTemplateColumn Header="" Width="36">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="✕" ToolTip="删除变量"
+                                        Command="{Binding DataContext.DeleteVariableCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource FlatButtonStyle}" FontSize="11" Width="24" Height="18" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Border>
+</UserControl>

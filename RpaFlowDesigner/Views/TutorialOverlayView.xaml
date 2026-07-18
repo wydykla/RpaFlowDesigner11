@@ -1,0 +1,91 @@
+<UserControl x:Class="RpaFlowDesigner.Views.TutorialOverlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d">
+
+    <Grid>
+        <!-- 半透明遮罩 -->
+        <Rectangle Fill="#80000000" />
+
+        <!-- 教程对话框 -->
+        <Border Width="500" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Style="{StaticResource RoundedBorderStyle}"
+                Background="{DynamicResource BackgroundBrush}"
+                Padding="24">
+            <StackPanel>
+                <TextBlock Text="🎓 欢迎使用 RPA 流程设计器"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           HorizontalAlignment="Center" Margin="0,0,0,16" />
+
+                <TextBlock Text="快速构建自动化工作流"
+                           FontSize="14"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,24" />
+
+                <!-- 教程步骤列表 -->
+                <ItemsControl ItemsSource="{Binding TutorialSteps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,4" Padding="12,8"
+                                    Style="{StaticResource RoundedBorderStyle}"
+                                    Background="{DynamicResource SurfaceBrush}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="32" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Grid.Column="0" Width="24" Height="24"
+                                             Fill="{StaticResource PrimaryBrush}"
+                                             HorizontalAlignment="Center">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{StaticResource PrimaryBrush}" />
+                            </Style>
+                        </Ellipse.Style>
+                                    </Ellipse>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding StepNumber}"
+                                               FontSize="11" FontWeight="Bold"
+                                               Foreground="White"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{Binding Description}"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- 操作按钮 -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,20,0,0">
+                    <Button Content="开始使用" Width="120" Height="36"
+                            Style="{StaticResource FlatButtonStyle}"
+                            Background="{StaticResource PrimaryBrush}"
+                            Foreground="White"
+                            FontSize="14" FontWeight="SemiBold"
+                            Command="{Binding CloseTutorialCommand}" />
+                    <Button Content="不再显示" Width="100" Height="36"
+                            Style="{StaticResource FlatButtonStyle}"
+                            Margin="12,0,0,0"
+                            FontSize="12"
+                            Command="{Binding DontShowTutorialAgainCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

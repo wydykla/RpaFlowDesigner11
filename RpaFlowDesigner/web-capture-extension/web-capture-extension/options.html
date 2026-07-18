@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>广东灵智RPA-网页捕捉器 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="page-title">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M4 4h16v12H4z" stroke="#185FA5" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="9" cy="9" r="1.5" fill="#185FA5"/>
+        <path d="M4 14l4-4 3 3 4-4 5 5" stroke="#185FA5" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M8 20h8M12 16v4" stroke="#185FA5" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      广东灵智RPA-网页捕捉器设置
+    </h1>
+
+    <div class="card">
+      <h2 class="card-title">捕捉偏好</h2>
+
+      <div class="form-row">
+        <div class="form-label">
+          <span class="label-text">默认捕捉模式</span>
+          <span class="label-desc">点击扩展图标或使用快捷键时的默认捕捉方式</span>
+        </div>
+        <select id="captureMode" class="form-select">
+          <option value="all">全部内容（文本 + HTML + 截图 + 元数据）</option>
+          <option value="text">仅正文文本</option>
+          <option value="html">仅 HTML 源码</option>
+          <option value="screenshot">仅截图</option>
+          <option value="metadata">仅元数据</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-label">
+          <span class="label-text">最大记录数</span>
+          <span class="label-desc">超过此数量时自动删除最旧的记录</span>
+        </div>
+        <input type="number" id="maxRecords" class="form-input" min="10" max="2000" step="10" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-label">
+          <span class="label-text">导出格式</span>
+          <span class="label-desc">导出捕捉记录时的默认文件格式</span>
+        </div>
+        <select id="exportFormat" class="form-select">
+          <option value="json">JSON（结构化，适合程序处理）</option>
+          <option value="markdown">Markdown（易读，适合文档归档）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">行为设置</h2>
+
+      <div class="form-row checkbox-row">
+        <div class="form-label">
+          <span class="label-text">捕捉成功后通知</span>
+          <span class="label-desc">每次捕捉完成后弹出系统通知</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="notifyOnSuccess" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">快捷键</h2>
+      <div class="shortcut-list">
+        <div class="shortcut-item">
+          <span class="shortcut-desc">捕捉当前页面（默认模式）</span>
+          <kbd>Ctrl + Shift + S</kbd>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-desc">截取可视区域截图</span>
+          <kbd>Ctrl + Shift + X</kbd>
+        </div>
+      </div>
+      <p class="hint">
+        快捷键可在 Chrome 地址栏输入
+        <code>chrome://extensions/shortcuts</code> 自定义修改。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">数据管理</h2>
+      <div class="data-stats">
+        <div class="stat">
+          <span class="stat-value" id="totalRecords">-</span>
+          <span class="stat-label">捕捉记录</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="storageUsed">-</span>
+          <span class="stat-label">存储占用</span>
+        </div>
+      </div>
+      <div class="danger-zone">
+        <button id="btnClearAll" class="btn-danger">清空所有捕捉记录</button>
+        <p class="hint">此操作不可撤销，请谨慎操作。</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnSave" class="btn-primary">保存设置</button>
+      <button id="btnReset" class="btn-secondary">恢复默认</button>
+    </div>
+
+    <div id="toast" class="toast" style="display:none;"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

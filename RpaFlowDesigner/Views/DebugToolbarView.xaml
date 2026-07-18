@@ -1,0 +1,105 @@
+<UserControl x:Class="RpaFlowDesigner.Views.DebugToolbarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="44">
+
+    <Border Height="44" Background="{DynamicResource ToolbarBackgroundBrush}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 执行控制按钮组 -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="4,0">
+                <Button Content="▶" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="运行 (F5)" Command="{Binding RunCommand}"
+                        Visibility="{Binding IsExecuting, Converter={StaticResource InverseBool}}" />
+                <Button Content="▶┃" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="运行选中节点 (F8)" FontSize="12"
+                        Command="{Binding DataContext.RunSelectedNodeCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+                <Button Content="⏸" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="暂停" Command="{Binding PauseCommand}"
+                        Visibility="{Binding IsExecuting, Converter={StaticResource BoolToVis}}" />
+                <Button Content="⏹" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="停止" Command="{Binding StopCommand}"
+                        Visibility="{Binding IsExecuting, Converter={StaticResource BoolToVis}}" />
+                <Button Content="🔄" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="重启" Command="{Binding RestartCommand}" />
+
+                <Separator Width="1" Background="{StaticResource BorderBrush}" Margin="4,4" />
+
+                <Button Content="⏭" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="单步跳过 (F10)" Command="{Binding StepOverCommand}" />
+                <Button Content="⏬" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="单步进入 (F11)" Command="{Binding StepIntoCommand}" />
+                <Button Content="⏫" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="单步跳出" Command="{Binding StepOutCommand}" />
+
+                <Separator Width="1" Background="{StaticResource BorderBrush}" Margin="4,4" />
+
+                <Button Content="⚑" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="切换断点 (F9)" Command="{Binding ToggleBreakpointCommand}" />
+
+                <Separator Width="1" Background="{StaticResource BorderBrush}" Margin="4,4" />
+
+                <Button Content="🗑" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="删除选中节点/连接 (Delete)"
+                        FontSize="14"
+                        Command="{Binding DataContext.FlowCanvas.DeleteCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+            </StackPanel>
+
+            <!-- 状态信息 -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8,0">
+                <Border Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="3" Padding="8,2" Margin="0,0,8,0">
+                    <TextBlock Text="{Binding StatusText}"
+                               FontSize="12" FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="{Binding TotalDuration, StringFormat='总耗时: {0}ms'}"
+                           FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"
+                           VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBlock Text="{Binding CurrentNodeName, StringFormat='当前节点: {0}'}"
+                           FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           Visibility="{Binding IsExecuting, Converter={StaticResource BoolToVis}}" />
+            </StackPanel>
+
+            <!-- 右侧快速操作 -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,4,0">
+                <Button Content="打开" Style="{StaticResource FlatButtonStyle}"
+                        ToolTip="打开应用内部已保存的流程 (Ctrl+O)"
+                        FontSize="11"
+                        Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+
+                <Button Content="保存" Style="{StaticResource FlatButtonStyle}"
+                        ToolTip="保存到应用内部 (Ctrl+S)"
+                        FontSize="11"
+                        Command="{Binding DataContext.SaveCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+
+                <Button Content="另存为" Style="{StaticResource FlatButtonStyle}"
+                        ToolTip="另存为应用内部的新流程"
+                        FontSize="11"
+                        Command="{Binding DataContext.SaveAsCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+
+                <Button Content="校验" Style="{StaticResource FlatButtonStyle}"
+                        ToolTip="校验流程 (Ctrl+Shift+V)"
+                        FontSize="11" Command="{Binding DataContext.ValidateWorkflowCommand}"
+                        DataContext="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+
+                <Button Content="⚡" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="性能分析" Command="{Binding HighlightSlowNodesCommand}" />
+
+                <Button Content="?" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTip="快捷键 (Ctrl+K)"
+                        Command="{Binding DataContext.ShowShortcutCheatSheetCommand}"
+                        DataContext="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

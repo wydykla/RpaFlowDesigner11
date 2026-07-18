@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>广东灵智RPA-网页捕捉器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- 顶部操作区 -->
+  <header class="header">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M4 4h16v12H4z" stroke="#185FA5" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="9" cy="9" r="1.5" fill="#185FA5"/>
+        <path d="M4 14l4-4 3 3 4-4 5 5" stroke="#185FA5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M8 20h8M12 16v4" stroke="#185FA5" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">广东灵智RPA-网页捕捉器</span>
+    </div>
+    <button id="btnSettings" class="icon-btn" title="设置">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 1v4M12 19v4M4.2 4.2l2.9 2.9M16.9 16.9l2.9 2.9M1 12h4M19 12h4M4.2 19.8l2.9-2.9M16.9 7.1l2.9-2.9"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- 捕捉模式选择 -->
+  <div class="mode-bar">
+    <label class="mode-label">捕捉模式</label>
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="all">全部</button>
+      <button class="mode-tab" data-mode="text">正文</button>
+      <button class="mode-tab" data-mode="html">HTML</button>
+      <button class="mode-tab" data-mode="screenshot">截图</button>
+      <button class="mode-tab" data-mode="element" title="鼠标悬停高亮元素，点击捕捉">元素</button>
+    </div>
+  </div>
+
+  <!-- 捕捉按钮 -->
+  <button id="btnCapture" class="capture-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M5 7h3l2-2h4l2 2h3v12H5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+    <span>捕捉当前页面</span>
+  </button>
+
+  <!-- 搜索栏 -->
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="search-icon">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+      <path d="M21 21l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="搜索捕捉记录..." />
+  </div>
+
+  <!-- 捕捉记录列表 -->
+  <div id="captureList" class="capture-list">
+    <div class="empty-state" id="emptyState">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" opacity="0.3">
+        <path d="M5 7h3l2-2h4l2 2h3v12H5z" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <p>还没有捕捉记录</p>
+      <p class="hint">点击上方按钮开始捕捉</p>
+    </div>
+  </div>
+
+  <!-- 底部操作 -->
+  <footer class="footer">
+    <span id="recordCount" class="record-count">0 条记录</span>
+    <div class="footer-actions">
+      <button id="btnExportAll" class="text-btn">导出全部</button>
+      <button id="btnClearAll" class="text-btn danger">清空</button>
+    </div>
+  </footer>
+
+  <!-- 详情弹窗 -->
+  <div id="detailModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="modalTitle" class="modal-title"></span>
+        <button id="btnCloseModal" class="icon-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-meta">
+        <a id="modalUrl" href="#" target="_blank" class="modal-url"></a>
+        <span id="modalDate" class="modal-date"></span>
+        <span id="modalMode" class="modal-mode"></span>
+      </div>
+      <div id="modalContent" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btnCopyText" class="text-btn">复制文本</button>
+        <button id="btnExportOne" class="text-btn">导出</button>
+        <button id="btnDeleteOne" class="text-btn danger">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

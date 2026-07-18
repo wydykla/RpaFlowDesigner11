@@ -1,0 +1,286 @@
+1:<UserControl x:Class="RpaFlowDesigner.Views.FlowCanvasView"
+2:             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+3:             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+4:             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+5:             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+6:             mc:Ignorable="d"
+7:             AllowDrop="True">
+8:
+9:    <UserControl.Resources>
+10:        <ResourceDictionary>
+11:            <Style x:Key="NodeStyle" TargetType="Border">
+12:                <Setter Property="Width" Value="200" />
+13:                <Setter Property="MinHeight" Value="60" />
+14:                <Setter Property="CornerRadius" Value="6" />
+15:                <Setter Property="BorderThickness" Value="1.5" />
+16:                <Setter Property="BorderBrush" Value="{DynamicResource NodeBorderBrush}" />
+17:                <Setter Property="Background" Value="{DynamicResource NodeBackgroundBrush}" />
+18:                <Setter Property="Effect">
+19:                    <Setter.Value>
+20:                        <DropShadowEffect BlurRadius="4" Opacity="0.2" ShadowDepth="2" />
+21:                    </Setter.Value>
+22:                </Setter>
+23:                <Setter Property="Cursor" Value="Hand" />
+24:            </Style>
+25:
+26:            <Style x:Key="PortStyle" TargetType="Ellipse">
+27:                <Setter Property="Width" Value="10" />
+28:                <Setter Property="Height" Value="10" />
+29:                <Setter Property="Fill" Value="{DynamicResource PortBackgroundBrush}" />
+30:                <Setter Property="Stroke" Value="White" />
+31:                <Setter Property="StrokeThickness" Value="1.5" />
+32:                <Setter Property="Cursor" Value="Cross" />
+33:            </Style>
+34:
+35:            <Style x:Key="SelectedNodeStyle" TargetType="Border" BasedOn="{StaticResource NodeStyle}">
+36:                <Setter Property="BorderBrush" Value="{DynamicResource SelectionBrush}" />
+37:                <Setter Property="BorderThickness" Value="2.5" />
+38:                <Setter Property="Effect">
+39:                    <Setter.Value>
+40:                        <DropShadowEffect BlurRadius="8" Opacity="0.4" ShadowDepth="2"
+41:                                          Color="{DynamicResource SelectionBrush}" />
+42:                    </Setter.Value>
+43:                </Setter>
+44:            </Style>
+45:        </ResourceDictionary>
+46:    </UserControl.Resources>
+47:
+48:    <Grid>
+49:        <!-- 画布背景 -->
+50:        <ScrollViewer x:Name="CanvasScrollViewer"
+51:                      HorizontalScrollBarVisibility="Auto"
+52:                      VerticalScrollBarVisibility="Auto"
+53:                      PanningMode="Both">
+54:            <Grid>
+55:                <!-- 无限画布 -->
+56:                <Border Width="4000" Height="4000"
+57:                        Background="{DynamicResource CanvasBackgroundBrush}">
+58:                    <Border.Style>
+59:                        <Style TargetType="Border">
+60:                            <Setter Property="Background" Value="{DynamicResource CanvasBackgroundBrush}" />
+61:                        </Style>
+62:                    </Border.Style>
+63:
+64:                    <Grid>
+65:                        <!-- 网格背景 -->
+66:                        <Rectangle Fill="{DynamicResource CanvasBackgroundBrush}" />
+67:
+68:                        <!-- 画布内容 -->
+69:                        <Canvas x:Name="NodesCanvas"
+70:                                Width="4000" Height="4000"
+71:                                AllowDrop="True"
+72:                                Drop="Canvas_Drop"
+73:                                DragOver="Canvas_DragOver"
+74:                                MouseDown="Canvas_MouseDown"
+75:                                MouseMove="Canvas_MouseMove"
+76:                                MouseUp="Canvas_MouseUp"
+77:                                MouseWheel="Canvas_MouseWheel">
+78:
+79:                            <!-- 连接线层（在节点下方） -->
+80:                            <ItemsControl ItemsSource="{Binding Connections}">
+81:                                <ItemsControl.ItemsPanel>
+82:                                    <ItemsPanelTemplate>
+83:                                        <Canvas />
+84:                                    </ItemsPanelTemplate>
+85:                                </ItemsControl.ItemsPanel>
+86:                                <ItemsControl.ItemTemplate>
+87:                                    <DataTemplate>
+88:                                        <Path Stroke="{DynamicResource ConnectionBrush}"
+89:                                              StrokeThickness="2"
+90:                                              Fill="Transparent"
+91:                                              Cursor="Hand"
+92:                                              MouseLeftButtonDown="Connection_MouseDown">
+93:                                            <Path.Data>
+94:                                                <PathGeometry>
+95:                                                    <PathFigure StartPoint="0,0" IsClosed="False">
+96:                                                        <BezierSegment Point1="0,0"
+97:                                                                       Point2="0,0"
+98:                                                                       Point3="0,0"
+99:                                                                       IsStroked="True" />
+100:                                                    </PathFigure>
+101:                                                </PathGeometry>
+102:                                            </Path.Data>
+103:                                        </Path>
+104:                                    </DataTemplate>
+105:                                </ItemsControl.ItemTemplate>
+106:                            </ItemsControl>
+107:
+108:                            <!-- 连接标签 -->
+109:                            <ItemsControl ItemsSource="{Binding Connections}">
+110:                                <ItemsControl.ItemsPanel>
+111:                                    <ItemsPanelTemplate>
+112:                                        <Canvas />
+113:                                    </ItemsPanelTemplate>
+114:                                </ItemsControl.ItemsPanel>
+115:                                <ItemsControl.ItemTemplate>
+116:                                    <DataTemplate>
+117:                                        <TextBlock Text="{Binding Label}"
+118:                                                   FontSize="11"
+119:                                                   Foreground="{StaticResource TextSecondaryBrush}"
+120:                                                   Background="White"
+121:                                                   Padding="2,0"
+122:                                                   Visibility="{Binding Label, Converter={StaticResource StringNotEmptyToVis}}" />
+123:                                    </DataTemplate>
+124:                                </ItemsControl.ItemTemplate>
+125:                            </ItemsControl>
+126:
+127:                            <!-- 节点层 -->
+128:                            <ItemsControl ItemsSource="{Binding Nodes}">
+129:                                <ItemsControl.ItemsPanel>
+130:                                    <ItemsPanelTemplate>
+131:                                        <Canvas />
+132:                                    </ItemsPanelTemplate>
+133:                                </ItemsControl.ItemsPanel>
+134:                                <ItemsControl.ItemContainerStyle>
+135:                                    <Style TargetType="ContentPresenter">
+136:                                        <Setter Property="Canvas.Left" Value="{Binding X}" />
+137:                                        <Setter Property="Canvas.Top" Value="{Binding Y}" />
+138:                                    </Style>
+139:                                </ItemsControl.ItemContainerStyle>
+140:                                <ItemsControl.ItemTemplate>
+141:                                    <DataTemplate>
+142:                                        <Border Style="{StaticResource NodeStyle}"
+143:                                                MouseLeftButtonDown="Node_MouseLeftButtonDown"
+144:                                                MouseMove="Node_MouseMove"
+145:                                                MouseLeftButtonUp="Node_MouseLeftButtonUp"
+146:                                                MouseEnter="Node_MouseEnter"
+147:                                                ContextMenuOpening="Node_ContextMenuOpening">
+148:                                            <Grid>
+149:                                                <Grid.RowDefinitions>
+150:                                                    <RowDefinition Height="Auto" />
+151:                                                    <RowDefinition Height="*" />
+152:                                                </Grid.RowDefinitions>
+153:
+154:                                                <!-- 节点头部 -->
+155:                                                <Border Grid.Row="0"
+156:                                                        Background="{DynamicResource NodeHeaderBrush}"
+157:                                                        CornerRadius="6,6,0,0"
+158:                                                        Padding="8,4" Height="28">
+159:                                                    <Grid>
+160:                                                        <TextBlock Text="{Binding Name}"
+161:                                                                   FontSize="12" FontWeight="SemiBold"
+162:                                                                   Foreground="White" VerticalAlignment="Center" />
+163:                                                        <!-- 断点指示器 -->
+164:                                                        <Ellipse Grid.Column="1"
+165:                                                                 Width="8" Height="8"
+166:                                                                 Fill="{Binding HasBreakpoint, Converter={StaticResource BpToColor}}"
+167:                                                                 HorizontalAlignment="Right"
+168:                                                                 Margin="0,0,4,0" />
+169:                                                    </Grid>
+170:                                                </Border>
+171:
+172:                                                <!-- 节点内容 -->
+173:                                                <StackPanel Grid.Row="1" Margin="8,4">
+174:                                                    <TextBlock Text="{Binding Description}"
+175:                                                               FontSize="10"
+176:                                                               Foreground="{StaticResource TextSecondaryBrush}"
+177:                                                               TextTrimming="CharacterEllipsis"
+178:                                                               MaxHeight="30" />
+179:                                                    <!-- 执行高亮指示 -->
+180:                                                    <Border Height="2"
+181:                                                            Background="{DynamicResource SelectionBrush}"
+182:                                                            Visibility="{Binding IsExecutionHighlighted, Converter={StaticResource BoolToVis}}"
+183:                                                            Margin="0,4,0,0" />
+184:                                                </StackPanel>
+185:
+186:                                                <!-- 输入端口 -->
+187:                                                <ItemsControl ItemsSource="{Binding InputPorts}"
+188:                                                              HorizontalAlignment="Left"
+189:                                                              VerticalAlignment="Top"
+190:                                                              Margin="-5,24,0,0">
+191:                                                    <ItemsControl.ItemsPanel>
+192:                                                        <ItemsPanelTemplate>
+193:                                                            <StackPanel />
+194:                                                        </ItemsPanelTemplate>
+195:                                                    </ItemsControl.ItemsPanel>
+196:                                                    <ItemsControl.ItemTemplate>
+197:                                                        <DataTemplate>
+198:                                                            <Ellipse Style="{StaticResource PortStyle}"
+199:                                                                     ToolTip="{Binding Name}"
+200:                                                                     MouseLeftButtonDown="Port_MouseDown"
+201:                                                                     Tag="{Binding}" />
+202:                                                        </DataTemplate>
+203:                                                    </ItemsControl.ItemTemplate>
+204:                                                </ItemsControl>
+205:
+206:                                                <!-- 输出端口 -->
+207:                                                <ItemsControl ItemsSource="{Binding OutputPorts}"
+208:                                                              HorizontalAlignment="Right"
+209:                                                              VerticalAlignment="Top"
+210:                                                              Margin="0,24,-5,0">
+211:                                                    <ItemsControl.ItemsPanel>
+212:                                                        <ItemsPanelTemplate>
+213:                                                            <StackPanel />
+214:                                                        </ItemsPanelTemplate>
+215:                                                    </ItemsControl.ItemsPanel>
+216:                                                    <ItemsControl.ItemTemplate>
+217:                                                        <DataTemplate>
+218:                                                            <Ellipse Style="{StaticResource PortStyle}"
+219:                                                                     ToolTip="{Binding Name}"
+220:                                                                     MouseLeftButtonDown="Port_MouseDown"
+221:                                                                     Tag="{Binding}" />
+222:                                                        </DataTemplate>
+223:                                                    </ItemsControl.ItemTemplate>
+224:                                                </ItemsControl>
+225:                                            </Grid>
+226:                                        </Border>
+227:                                    </DataTemplate>
+228:                                </ItemsControl.ItemTemplate>
+229:                            </ItemsControl>
+230:
+231:                            <!-- 拖放预览幽灵元素 -->
+232:                            <Border x:Name="DragPreviewGhost"
+233:                                    Visibility="Collapsed"
+234:                                    Style="{StaticResource NodeStyle}"
+235:                                    Opacity="0.6"
+236:                                    Canvas.ZIndex="1000" />
+237:                        </Canvas>
+238:                    </Grid>
+239:                </Border>
+240:            </Grid>
+241:        </ScrollViewer>
+242:
+243:        <!-- 缩放控件 -->
+244:        <StackPanel Orientation="Vertical"
+245:                    HorizontalAlignment="Right"
+246:                    VerticalAlignment="Bottom"
+247:                    Margin="0,0,16,16">
+248:            <Button Content="+" Style="{StaticResource ToolbarButtonStyle}"
+249:                    ToolTip="放大 (Ctrl+=)"
+250:                    Command="{Binding ZoomInCommand}"
+251:                    FontSize="18" FontWeight="Bold" />
+252:            <TextBlock Text="{Binding Scale, StringFormat='{0:P0}'}"
+253:                       HorizontalAlignment="Center"
+254:                       FontSize="11" Margin="0,2"
+255:                       Foreground="{StaticResource TextPrimaryBrush}" />
+256:            <Button Content="−" Style="{StaticResource ToolbarButtonStyle}"
+257:                    ToolTip="缩小 (Ctrl+-)"
+258:                    Command="{Binding ZoomOutCommand}"
+259:                    FontSize="18" FontWeight="Bold" />
+260:            <Button Content="⊡" Style="{StaticResource ToolbarButtonStyle}"
+261:                    ToolTip="适应视图 (Ctrl+0)"
+262:                    Command="{Binding ZoomToFitCommand}"
+263:                    FontSize="16" Margin="0,4,0,0" />
+264:        </StackPanel>
+265:
+266:        <!-- 缩略图总览 -->
+267:        <Border x:Name="ThumbnailOverview"
+268:                HorizontalAlignment="Right"
+269:                VerticalAlignment="Top"
+270:                Width="180" Height="120"
+271:                Margin="0,8,8,0"
+272:                Style="{StaticResource RoundedBorderStyle}"
+273:                Visibility="Collapsed">
+274:            <Border Background="{DynamicResource CanvasBackgroundBrush}"
+275:                    CornerRadius="3" Margin="2" />
+276:        </Border>
+277:
+278:        <!-- 画布操作提示 -->
+279:        <TextBlock Text="拖拽命令到画布 | 滚轮缩放 | 中键平移"
+280:                   HorizontalAlignment="Center"
+281:                   VerticalAlignment="Bottom"
+282:                   FontSize="11"
+283:                   Foreground="{StaticResource TextSecondaryBrush}"
+284:                   Margin="0,0,0,4" />
+285:    </Grid>
+286:</UserControl>

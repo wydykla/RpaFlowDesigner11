@@ -1,0 +1,24 @@
+<Window x:Class="RpaFlowDesigner.Views.InputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        mc:Ignorable="d"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        Title="输入" Width="360" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource PanelBackgroundBrush}">
+    <StackPanel Margin="16">
+        <TextBlock x:Name="PromptText" Margin="0,0,0,8"
+                   Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+        <TextBox x:Name="InputBox" Padding="6"
+                 Background="{DynamicResource SurfaceBrush}"
+                 Foreground="{DynamicResource TextPrimaryBrush}"
+                 BorderBrush="{DynamicResource BorderBrush}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="确定" Width="72" Margin="0,0,8,0" Click="Ok_Click"
+                    Background="{DynamicResource PrimaryBrush}" Foreground="White" />
+            <Button Content="取消" Width="72" Click="Cancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

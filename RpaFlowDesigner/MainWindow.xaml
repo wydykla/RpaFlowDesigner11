@@ -1,0 +1,127 @@
+<Window x:Class="RpaFlowDesigner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:RpaFlowDesigner.ViewModels"
+        xmlns:views="clr-namespace:RpaFlowDesigner.Views"
+        mc:Ignorable="d"
+        Title="RPA 编辑器"
+        Width="1400" Height="900"
+        MinWidth="1200" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#1F1F23">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/CommonStyles.xaml" />
+                <ResourceDictionary Source="Resources/Themes/DarkTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <!-- ===== 影刀风格深色主页（应用列表） ===== -->
+        <Grid x:Name="HomeLayer" Background="#1F1F23">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" />   <!-- 左侧导航 -->
+                <ColumnDefinition Width="*" />     <!-- 主区 -->
+                <ColumnDefinition Width="Auto" />  <!-- 顶栏右上图标区（已被覆盖） -->
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧深色导航栏 -->
+            <Grid Grid.Column="0" Background="#18181B">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="56" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Logo -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="16,0" VerticalAlignment="Center">
+                    <Border Width="24" Height="24" CornerRadius="4" Background="#FF4D4F">
+                        <TextBlock Text="K" FontSize="14" FontWeight="Bold" Foreground="White"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="RPA 编辑器" FontSize="16" FontWeight="Bold" Foreground="White"
+                               VerticalAlignment="Center" Margin="8,0,0,0" />
+                </StackPanel>
+
+                <!-- 菜单 -->
+                <StackPanel Grid.Row="1" Margin="0,8">
+                    <Button Content="＋ 新建" Background="#FF4D4F" Foreground="White"
+                            BorderThickness="0" Height="36" Margin="12,4" FontSize="13"
+                            FontWeight="SemiBold" Cursor="Hand" Click="NewProject_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="6"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <TextBlock Text="我的应用" FontSize="12" Foreground="#888"
+                               Margin="20,16,0,4" />
+                    <Button x:Name="NavMyApps" Click="NavMyApps_Click" HorizontalContentAlignment="Left"
+                            Height="32" Margin="8,2" Cursor="Hand" Tag="true">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="12,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="⊞" FontSize="14" Foreground="White" />
+                                        <TextBlock Text="我开发的应用" FontSize="13" Foreground="White" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#27272A" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- 中部主区 -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="48" />   <!-- 顶栏 -->
+                    <RowDefinition Height="*" />    <!-- 内容 -->
+                    <RowDefinition Height="Auto" /> <!-- 状态栏 -->
+                </Grid.RowDefinitions>
+
+                <!-- 顶栏 -->
+                <Grid Grid.Row="0" Background="#1F1F23">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="20,0" VerticalAlignment="Center">
+                        <TextBlock Text="⊞" FontSize="16" Foreground="#FF4D4F" VerticalAlignment="Center" />
+                        <TextBlock Text="  应用" FontSize="13" Foreground="White" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- 内容区：根据 ActiveModule 切换 -->
+                <Grid Grid.Row="1">
+                    <!-- 应用列表（默认主页） -->
+                    <views:ComponentManagementView x:Name="ComponentMgmtLayer"
+                                                   DataContext="{Binding ComponentManagement}" />
+
+                    <!-- 组件编辑器 -->
+                    <views:EditorWorkArea x:Name="EditorLayer" Visibility="Collapsed"
+                                          DataContext="{Binding EditorWorkArea}" />
+                </Grid>
+
+                <!-- 状态栏 -->
+                <Border Grid.Row="2" Background="#18181B" Height="24">
+                    <TextBlock Text="{Binding StatusBarText}" FontSize="11" Foreground="#888"
+                               VerticalAlignment="Center" Margin="12,0" />
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

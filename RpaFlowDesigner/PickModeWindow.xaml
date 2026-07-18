@@ -1,0 +1,42 @@
+<Window x:Class="RpaFlowDesigner.PickModeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择拾取方式"
+        Width="380" Height="330"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="ToolWindow"
+        Background="#1F1F23"
+        FontFamily="Microsoft YaHei">
+    <StackPanel Margin="22">
+        <TextBlock Text="请选择要拾取的目标类型："
+                   FontSize="13" Foreground="#F0F0F0" Margin="0,2,0,14" />
+
+        <Button x:Name="BtnWeb" Height="46" Margin="0,0,0,12" FontSize="14"
+                Background="#2D8CF0" Foreground="White" BorderThickness="0"
+                Cursor="Hand" Click="BtnWeb_Click">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="🌐" FontSize="18" Margin="0,0,10,0" />
+                <TextBlock Text="网页拾取（浏览器中的元素）" VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+
+        <Button x:Name="BtnDesktop" Height="46" FontSize="14"
+                Background="#19BE6B" Foreground="White" BorderThickness="0"
+                Cursor="Hand" Click="BtnDesktop_Click">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="🖥" FontSize="18" Margin="0,0,10,0" />
+                <TextBlock Text="桌面拾取（本地软件 UI 组件）" VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+
+        <Button x:Name="BtnEditor" Height="46" Margin="0,12,0,0" FontSize="14"
+                Background="#FF4D4F" Foreground="White" BorderThickness="0"
+                Cursor="Hand" Click="BtnEditor_Click">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="🛠" FontSize="18" Margin="0,0,10,0" />
+                <TextBlock Text="应用内元素编辑器（Spy 树 / 元素库）" VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+    </StackPanel>
+</Window>
