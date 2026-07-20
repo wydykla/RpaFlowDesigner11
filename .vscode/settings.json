@@ -1,0 +1,11 @@
+{
+    // 指定 OmniSharp 使用 x64 版本的 .NET SDK（修复 PATH 中 x86 dotnet 在前导致找不到 SDK 的问题）
+    "omnisharp.dotnetPath": "C:\\Program Files\\dotnet",
+    "omnisharp.useModernNet": true,
+    "omnisharp.enableEditorConfigSupport": true,
+    // 文件排除
+    "files.exclude": {
+        "**/bin/**": true,
+        "**/obj/**": true
+    }
+}
