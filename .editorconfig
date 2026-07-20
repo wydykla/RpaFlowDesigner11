@@ -1,0 +1,49 @@
+# EditorConfig - 统一所有协作者的代码风格
+root = true
+
+# 所有文件
+[*]
+indent_style = space
+indent_size = 4
+charset = utf-8-bom
+trim_trailing_whitespace = true
+insert_final_newline = true
+end_of_line = crlf
+
+# C# 文件
+[*.cs]
+indent_style = space
+indent_size = 4
+# 花括号风格
+csharp_prefer_braces = true:suggestion
+csharp_preferred_modifier_order = public, private, protected, internal, static, extern, new, virtual, abstract, sealed, override, readonly, unsafe, volatile, async:warning
+# using 设置
+dotnet_sort_system_first_directives = true
+dotnet_separate_import_directive_groups = true
+# 命名空间
+csharp_style_namespace_declarations = file_scoped:warning
+
+# XAML 文件
+[*.xaml]
+indent_style = space
+indent_size = 4
+
+# JSON
+[*.json]
+indent_style = space
+indent_size = 2
+
+# XML
+[*.xml]
+indent_style = space
+indent_size = 2
+
+# JS / CSS（浏览器扩展）
+[*.{js,css,html}]
+indent_style = space
+indent_size = 2
+
+# 构建产物和自动生成的，不要动
+[{package.json,*.yml,*.yaml}]
+indent_style = space
+indent_size = 2

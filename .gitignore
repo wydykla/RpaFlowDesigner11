@@ -6,7 +6,7 @@ obj/
 *.userosscache
 *.sln.docstates
 
-# Build results
+# Build results (忽略所有 bin/obj 产物 + 临时生成文件)
 [Dd]ebug/
 [Rr]elease/
 x64/
@@ -19,6 +19,7 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
+*.GeneratedMSBuildEditorConfig.editorconfig
 
 # NuGet
 *.nuget.props
@@ -37,6 +38,11 @@ packages/
 
 # macOS
 .DS_Store
+
+# 本机临时文件（不应该提交的）
+$null
+linecount.txt
+command_reference.json
 
 # Logs
 *.log
@@ -60,9 +66,6 @@ stdout.log
 stderr.log
 rpa_crash.log.err
 rpa_crash.log.out
-
-# command reference
-command_reference.json
 
 # WebExtension
 web-capture-extension/**/.vs/

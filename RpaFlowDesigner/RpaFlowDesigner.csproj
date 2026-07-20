@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>RpaFlowDesigner</AssemblyName>
     <RootNamespace>RpaFlowDesigner</RootNamespace>
+    <!-- 锁定 NuGet 版本：所有人恢复时得到完全相同的依赖 -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <!-- <ApplicationIcon>Resources\Icons\app.ico</ApplicationIcon> -->
   </PropertyGroup>
 
